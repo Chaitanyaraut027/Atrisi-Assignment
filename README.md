@@ -217,3 +217,22 @@ CGPA_SCALE=10
 - `POST /api/dashboard/search` — Natural-language semantic search using `text-embedding-004` + cosine similarity, deterministic numeric constraint extraction, and `keyword-fallback`.
 - `POST /api/dashboard/recommendations` — Weighted deterministic + semantic opportunity recommendations (40% eligibility, 30% skill match, 20% role relevance, 10% deadline).
 - `POST /api/dashboard/categorize/:announcementId` — Gemini structured categorization with SHA-256 `contentHash` caching.
+
+---
+
+## Feature 5: AI-Powered Off-Campus Opportunity Intelligence & Career Guidance
+
+### Overview
+
+Analyzes off-campus job descriptions (pasted text, PDF, or image), computes semantic job-skill matching, deterministic compatibility scoring, personalized skill-gap recommendations, resume improvement suggestions, and application guidance.
+
+### Endpoints
+
+- `POST /api/offcampus/analyze-text` — Analyze pasted job description text.
+- `POST /api/offcampus/analyze-upload` — Analyze uploaded PDF/image job description (with automatic temp file cleanup).
+- `POST /api/offcampus/:opportunityId/match` — Semantic skill matching + deterministic compatibility score (`HIGH_MATCH`, `MODERATE_MATCH`, `LOW_MATCH`, `NEEDS_MORE_INFORMATION`, `NOT_ELIGIBLE`).
+- `POST /api/offcampus/:opportunityId/recommendations` — Ranked skill-gap learning recommendations.
+- `POST /api/offcampus/:opportunityId/resume-analysis` — Compare pasted resume text against job requirements (without fabricating achievements).
+- `POST /api/offcampus/:opportunityId/application-guidance` — Role-specific interview topics and application checklist.
+- `GET /api/offcampus/:opportunityId` — Retrieve analyzed opportunity by ID.
+- `GET /api/offcampus` — List analyzed opportunities with filtering and pagination.

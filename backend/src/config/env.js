@@ -24,6 +24,12 @@ const envSchema = z.object({
   DASHBOARD_WEIGHT_ROLE_RELEVANCE: z.coerce.number().min(0).max(1).default(0.2),
   DASHBOARD_WEIGHT_DEADLINE: z.coerce.number().min(0).max(1).default(0.1),
   DASHBOARD_INSIGHTS_CACHE_TTL: z.coerce.number().int().positive().default(300),
+  OFFCAMPUS_SIMILARITY_THRESHOLD: z.coerce.number().min(0).max(1).default(0.75),
+  OFFCAMPUS_WEIGHT_REQUIRED_SKILLS: z.coerce.number().min(0).max(1).default(0.45),
+  OFFCAMPUS_WEIGHT_PREFERRED_SKILLS: z.coerce.number().min(0).max(1).default(0.15),
+  OFFCAMPUS_WEIGHT_EDUCATION: z.coerce.number().min(0).max(1).default(0.2),
+  OFFCAMPUS_WEIGHT_EXPERIENCE: z.coerce.number().min(0).max(1).default(0.1),
+  OFFCAMPUS_WEIGHT_ROLE_RELEVANCE: z.coerce.number().min(0).max(1).default(0.1),
   FRONTEND_URL: z.string().default('http://localhost:5173'),
   MAX_FILE_SIZE_MB: z.coerce.number().positive().default(10),
 });
