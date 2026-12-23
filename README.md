@@ -200,3 +200,20 @@ CGPA_SCALE=10
 - `POST /api/preparation/generate` — Generate personalized preparation roadmap, ranked topics, and resources.
 - `POST /api/preparation/questions` — Generate role-specific practice questions by topic, difficulty, and type.
 - `GET /api/preparation/:id` — Retrieve a saved preparation plan by ID (when MongoDB is connected).
+
+---
+
+## Feature 4: AI-Powered Placement Intelligence Dashboard
+
+### Architecture & Reused Services
+
+- Reuses `Announcement` and `PreparationPlan` models (extended `Announcement` with optional `embedding` and `categorization` fields).
+- Reuses `evaluateEligibility` (Feature 2) and `cosineSimilarity` / `matchSkills` (Feature 2).
+
+### Endpoints
+
+- `GET /api/dashboard/overview` — Consolidated statistics, upcoming/approaching deadlines, recent announcements, preparation summaries, and cached AI insights.
+- `GET /api/dashboard/announcements` — MongoDB-backed filtering (`search`, `company`, `role`, `jobType`, `branch`, `minCGPA`, `deadlineFrom`, `deadlineTo`), sorting, and pagination.
+- `POST /api/dashboard/search` — Natural-language semantic search using `text-embedding-004` + cosine similarity, deterministic numeric constraint extraction, and `keyword-fallback`.
+- `POST /api/dashboard/recommendations` — Weighted deterministic + semantic opportunity recommendations (40% eligibility, 30% skill match, 20% role relevance, 10% deadline).
+- `POST /api/dashboard/categorize/:announcementId` — Gemini structured categorization with SHA-256 `contentHash` caching.

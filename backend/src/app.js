@@ -8,6 +8,7 @@ import { notFound } from './middleware/notFound.js';
 import announcementRoutes from './routes/announcement.routes.js';
 import eligibilityRoutes from './modules/eligibility/eligibility.routes.js';
 import preparationRoutes from './modules/preparation/preparation.routes.js';
+import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import { sendSuccess } from './utils/apiResponse.js';
 
 export function createApp() {
@@ -50,6 +51,7 @@ export function createApp() {
   app.use('/api/announcements', announcementRoutes);
   app.use('/api/eligibility', eligibilityRoutes);
   app.use('/api/preparation', preparationRoutes);
+  app.use('/api/dashboard', dashboardRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

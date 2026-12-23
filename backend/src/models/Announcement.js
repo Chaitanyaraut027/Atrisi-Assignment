@@ -36,6 +36,16 @@ const announcementSchema = new mongoose.Schema(
     missingInformation: { type: [String], default: [] },
     sourceType: { type: String, enum: ['pdf', 'image', 'text'], default: 'text' },
     extractionMethod: { type: String, default: 'direct-text' },
+    embedding: { type: [Number], default: undefined, select: false },
+    categorization: {
+      category: { type: String, default: null },
+      employmentType: { type: String, default: null },
+      domain: { type: String, default: null },
+      experienceLevel: { type: String, default: null },
+      technologies: { type: [String], default: [] },
+      contentHash: { type: String, default: null },
+      categorizedAt: { type: Date, default: null },
+    },
   },
   { timestamps: true }
 );
