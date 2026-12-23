@@ -6,6 +6,7 @@ import { generateEligibilityExplanation } from './eligibility-explanation.servic
 import { evaluateEligibility } from './eligibility.service.js';
 import { eligibilityCheckSchema } from './eligibility.validation.js';
 import { matchSkills } from './skill-matching.service.js';
+import { matchSkillsWithML } from '../../services/ml-client.service.js';
 
 export const checkEligibility = asyncHandler(async (req, res) => {
   const { announcementId, studentProfile } = eligibilityCheckSchema.parse(req.body);
@@ -20,10 +21,13 @@ export const checkEligibility = asyncHandler(async (req, res) => {
     studentProfile
   );
 
-  const skillAnalysis = await matchSkills(
-    studentProfile.skills || [],
-    announcement.requiredSkills || []
-  );
+  const [skillAnalysis, tfidfSkillAnalysis] = await Promise.all([
+    matchSkills(studentProfile.skills || [], announcement.requiredSkills || []),
+    matchSkillsWithML({
+      studentSkills: studentProfile.skills || [],
+      requiredSkills: announcement.requiredSkills || [],
+    }),
+  ]);
 
   const explanation = await generateEligibilityExplanation({
     companyName: announcement.companyName,
@@ -39,6 +43,7 @@ export const checkEligibility = asyncHandler(async (req, res) => {
     data: {
       eligibility,
       skillAnalysis,
+      tfidfSkillAnalysis,
       explanation,
     },
   });

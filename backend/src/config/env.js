@@ -8,7 +8,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
   MONGODB_URI: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   GEMINI_EMBEDDING_MODEL: z.string().default('text-embedding-004'),
   SKILL_SIMILARITY_THRESHOLD: z.coerce.number().min(0).max(1).default(0.75),
   CGPA_SCALE: z.coerce.number().positive().default(10),
@@ -30,6 +30,13 @@ const envSchema = z.object({
   OFFCAMPUS_WEIGHT_EDUCATION: z.coerce.number().min(0).max(1).default(0.2),
   OFFCAMPUS_WEIGHT_EXPERIENCE: z.coerce.number().min(0).max(1).default(0.1),
   OFFCAMPUS_WEIGHT_ROLE_RELEVANCE: z.coerce.number().min(0).max(1).default(0.1),
+  ML_SERVICE_URL: z.string().default('http://localhost:8001'),
+  ML_SERVICE_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
+  ML_SERVICE_API_KEY: z.string().optional(),
+  ML_SERVICE_ENABLED: z
+    .string()
+    .transform((v) => v === 'true')
+    .default('true'),
   FRONTEND_URL: z.string().default('http://localhost:5173'),
   MAX_FILE_SIZE_MB: z.coerce.number().positive().default(10),
 });

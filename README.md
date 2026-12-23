@@ -236,3 +236,39 @@ Analyzes off-campus job descriptions (pasted text, PDF, or image), computes sema
 - `POST /api/offcampus/:opportunityId/application-guidance` — Role-specific interview topics and application checklist.
 - `GET /api/offcampus/:opportunityId` — Retrieve analyzed opportunity by ID.
 - `GET /api/offcampus` — List analyzed opportunities with filtering and pagination.
+
+---
+
+## Single Render Web Service Deployment (Docker + Supervisor)
+
+Both the **Node.js Express backend** (`0.0.0.0:$PORT`) and the **Python FastAPI ML service** (`127.0.0.1:8001`) run inside **one** Docker container managed by `supervisord`.
+
+### Render Configuration
+
+- **Runtime:** Docker
+- **Root Directory:** `.` (repository root)
+- **Dockerfile Path:** `./Dockerfile`
+- **Health Check Path:** `/api/health`
+
+### Required Render Environment Variables
+
+```env
+NODE_ENV=production
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_EMBEDDING_MODEL=text-embedding-004
+FRONTEND_URL=https://your-frontend-domain.vercel.app
+ML_SERVICE_ENABLED=true
+ML_SERVICE_URL=http://127.0.0.1:8001
+ML_SERVICE_TIMEOUT_MS=5000
+ML_SERVICE_API_KEY=optional_shared_internal_key
+```
+
+### Local Docker Build & Run
+
+```bash
+docker build -t placementai-backend .
+docker run -p 5000:5000 --env-file backend/.env placementai-backend
+```
