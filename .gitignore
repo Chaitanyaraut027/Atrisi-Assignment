@@ -1,0 +1,32 @@
+# Environment & Secrets
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Node.js (Backend & Frontend)
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+**/coverage/
+*.log
+**/*.log
+
+# Backend Uploads
+backend/uploads/
+
+# Python ML Service
+ml-service/__pycache__/
+**/__pycache__/
+*.py[cod]
+ml-service/.pytest_cache/
+**/.pytest_cache/
+ml-service/venv/
+ml-service/.venv/
+ml-service/artifacts/*.joblib
+
+# OS & Editor
+.DS_Store
+Thumbs.db
