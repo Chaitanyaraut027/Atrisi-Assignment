@@ -4,6 +4,19 @@ PlacementAI is a full-stack, hybrid AI/ML placement intelligence platform design
 
 ---
 
+## Problem Statement
+
+Engineering students receive placement notices across scattered PDFs, images, emails, and job portals, making it hard to track deadlines, verify academic eligibility (10th, 12th, CGPA, branch, backlogs), identify skill gaps, and prioritize preparation.
+
+## What We Tried & Engineering Decisions
+
+- **Deterministic Eligibility + AI Explanations:** Instead of letting an LLM decide academic eligibility (which risks hallucinated cutoffs), we implemented a 100% deterministic rule-based engine in Node.js and used Gemini solely for natural-language explanations.
+- **Hybrid AI/ML Architecture:** We separated generative AI (Node.js + `@google/genai` for extraction, roadmaps, practice questions, and resume feedback) from traditional ML (Python FastAPI + Scikit-learn `TfidfVectorizer` + cosine similarity for skill matching).
+- **Honest Classifier Approach:** Rather than training Scikit-learn classifiers on fabricated synthetic labels, we kept the `training/train_classifier.py` pipeline ready for real labelled datasets and backed `/api/v1/classify/*` with Gemini structured JSON classification.
+- **Single-Container Deployment:** Deployed both Node.js (`0.0.0.0:$PORT`) and Python FastAPI (`127.0.0.1:8001`) inside one Docker container managed by `supervisord` on Render, with the React/Vite frontend on Netlify.
+
+---
+
 ## Architecture
 
 ```text
