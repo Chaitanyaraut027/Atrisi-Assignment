@@ -5,13 +5,16 @@ import {
   Compass,
   FileSearch,
   LayoutDashboard,
+  LogOut,
   Menu,
   Sparkles,
   User,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../features/auth/context/AuthContext';
+import { queryClient } from '../lib/query-client';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
@@ -26,6 +29,15 @@ const NAV_ITEMS = [
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+    queryClient.clear();
+    setMobileOpen(false);
+    navigate('/login', { replace: true });
+  };
 
   const currentNav =
     NAV_ITEMS.find((item) => item.to === location.pathname) || NAV_ITEMS[0];
@@ -118,9 +130,31 @@ export function AppLayout() {
               {currentNav.label}
             </h1>
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
-            <User className="h-3.5 w-3.5 text-slate-500" />
-            <span>Student Workspace</span>
+          <div className="flex items-center gap-3">
+            {user ? (
+              <>
+                <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+                  <User className="h-3.5 w-3.5 text-slate-500" />
+                  <span>{user.name}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span>Logout</span>
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <User className="h-3.5 w-3.5 text-slate-500" />
+                <span>Sign In</span>
+              </Link>
+            )}
           </div>
         </header>
 

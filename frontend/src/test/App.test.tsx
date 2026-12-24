@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AnnouncementAnalyzerPage } from '../features/announcements/pages/AnnouncementAnalyzerPage';
+import { AuthProvider } from '../features/auth/context/AuthContext';
 import { AppLayout } from '../layouts/AppLayout';
 import { OverviewPage } from '../pages/OverviewPage';
 
@@ -13,14 +14,16 @@ function renderWithProviders(initialRoute = '/') {
 
   return render(
     <QueryClientProvider client={testQueryClient}>
-      <MemoryRouter initialEntries={[initialRoute]}>
-        <Routes>
-          <Route path="/" element={<AppLayout />}>
-            <Route index element={<OverviewPage />} />
-            <Route path="announcements" element={<AnnouncementAnalyzerPage />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter initialEntries={[initialRoute]}>
+          <Routes>
+            <Route path="/" element={<AppLayout />}>
+              <Route index element={<OverviewPage />} />
+              <Route path="announcements" element={<AnnouncementAnalyzerPage />} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

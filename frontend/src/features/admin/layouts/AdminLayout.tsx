@@ -7,6 +7,7 @@ import {
   Users,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { queryClient } from '../../../lib/query-client';
 import { useAuth } from '../../auth/context/AuthContext';
 
 const ADMIN_NAV = [
@@ -22,6 +23,7 @@ export function AdminLayout() {
 
   const handleLogout = async () => {
     await logout();
+    queryClient.clear();
     navigate('/login', { replace: true });
   };
 
