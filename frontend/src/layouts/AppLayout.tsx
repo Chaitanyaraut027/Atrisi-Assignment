@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { to: '/preparation', label: 'Preparation', icon: BookOpen },
   { to: '/intelligence', label: 'Placement Intelligence', icon: Compass },
   { to: '/off-campus', label: 'Off-Campus Opportunities', icon: Briefcase },
+  { to: '/profile', label: 'My Profile', icon: User },
 ];
 
 export function AppLayout() {

@@ -8,6 +8,12 @@ const preparationPlanSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+      index: true,
+    },
     company: { type: String, default: null },
     role: { type: String, default: null },
     recruitmentRounds: { type: Array, default: [] },

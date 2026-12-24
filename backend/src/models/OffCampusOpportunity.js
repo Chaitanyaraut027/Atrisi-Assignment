@@ -31,6 +31,18 @@ const offCampusOpportunitySchema = new mongoose.Schema(
       enum: ['completed', 'partial', 'failed'],
       default: 'completed',
     },
+    status: {
+      type: String,
+      enum: ['active', 'archived'],
+      default: 'active',
+      index: true,
+    },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+      index: true,
+    },
   },
   { timestamps: true }
 );

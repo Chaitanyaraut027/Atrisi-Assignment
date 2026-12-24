@@ -1,50 +1,52 @@
 import { createBrowserRouter } from 'react-router-dom';
+import { AdminLayout } from '../features/admin/layouts/AdminLayout';
+import { AdminHealthPage } from '../features/admin/pages/AdminHealthPage';
+import { AdminOverviewPage } from '../features/admin/pages/AdminOverviewPage';
+import { AdminStudentsPage } from '../features/admin/pages/AdminStudentsPage';
 import { AnnouncementAnalyzerPage } from '../features/announcements/pages/AnnouncementAnalyzerPage';
+import { ProtectedRoute } from '../features/auth/components/ProtectedRoute';
+import { LoginPage } from '../features/auth/pages/LoginPage';
+import { ProfilePage } from '../features/auth/pages/ProfilePage';
+import { RegisterPage } from '../features/auth/pages/RegisterPage';
+import { PlacementIntelligencePage } from '../features/dashboard/pages/PlacementIntelligencePage';
+import { EligibilityCheckerPage } from '../features/eligibility/pages/EligibilityCheckerPage';
+import { OffCampusPage } from '../features/offcampus/pages/OffCampusPage';
+import { PreparationWorkspacePage } from '../features/preparation/pages/PreparationWorkspacePage';
 import { AppLayout } from '../layouts/AppLayout';
 import { OverviewPage } from '../pages/OverviewPage';
-import { PlaceholderPage } from '../pages/PlaceholderPage';
 
 export const router = createBrowserRouter([
+  { path: '/login', element: <LoginPage /> },
+  { path: '/register', element: <RegisterPage /> },
+  {
+    path: '/admin',
+    element: (
+      <ProtectedRoute allowedRoles={['admin']}>
+        <AdminLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      { index: true, element: <AdminOverviewPage /> },
+      { path: 'students', element: <AdminStudentsPage /> },
+      { path: 'health', element: <AdminHealthPage /> },
+    ],
+  },
   {
     path: '/',
     element: <AppLayout />,
     children: [
       { index: true, element: <OverviewPage /> },
       { path: 'announcements', element: <AnnouncementAnalyzerPage /> },
+      { path: 'eligibility', element: <EligibilityCheckerPage /> },
+      { path: 'preparation', element: <PreparationWorkspacePage /> },
+      { path: 'intelligence', element: <PlacementIntelligencePage /> },
+      { path: 'off-campus', element: <OffCampusPage /> },
       {
-        path: 'eligibility',
+        path: 'profile',
         element: (
-          <PlaceholderPage
-            title="Smart Eligibility Checker"
-            description="Deterministic academic eligibility evaluation and semantic skill matching will be available in the next phase."
-          />
-        ),
-      },
-      {
-        path: 'preparation',
-        element: (
-          <PlaceholderPage
-            title="Company Preparation"
-            description="Personalized preparation roadmaps and practice questions will be available in the next phase."
-          />
-        ),
-      },
-      {
-        path: 'intelligence',
-        element: (
-          <PlaceholderPage
-            title="Placement Intelligence"
-            description="Semantic announcement search, categorization, and insights will be available in the next phase."
-          />
-        ),
-      },
-      {
-        path: 'off-campus',
-        element: (
-          <PlaceholderPage
-            title="Off-Campus Opportunities"
-            description="Off-campus job description analysis, compatibility scoring, and resume feedback will be available in the next phase."
-          />
+          <ProtectedRoute allowedRoles={['student', 'admin']}>
+            <ProfilePage />
+          </ProtectedRoute>
         ),
       },
     ],

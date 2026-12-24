@@ -3,6 +3,16 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:500
   ''
 );
 
+let inMemoryAccessToken: string | null = null;
+
+export function setAccessToken(token: string | null) {
+  inMemoryAccessToken = token;
+}
+
+export function getAccessToken(): string | null {
+  return inMemoryAccessToken;
+}
+
 export class ApiError extends Error {
   public readonly status: number;
 
@@ -18,12 +28,20 @@ export async function apiRequest<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const isFormData = options.body instanceof FormData;
+  const authHeader: Record<string, string> = inMemoryAccessToken
+    ? { Authorization: `Bearer ${inMemoryAccessToken}` }
+    : {};
   const headers: HeadersInit = isFormData
-    ? options.headers || {}
-    : { 'Content-Type': 'application/json', ...(options.headers || {}) };
+    ? { ...authHeader, ...(options.headers || {}) }
+    : {
+        'Content-Type': 'application/json',
+        ...authHeader,
+        ...(options.headers || {}),
+      };
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
+    credentials: 'include',
     headers,
   });
 

@@ -36,6 +36,17 @@ const announcementSchema = new mongoose.Schema(
     missingInformation: { type: [String], default: [] },
     sourceType: { type: String, enum: ['pdf', 'image', 'text'], default: 'text' },
     extractionMethod: { type: String, default: 'direct-text' },
+    status: {
+      type: String,
+      enum: ['published', 'archived'],
+      default: 'published',
+      index: true,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     embedding: { type: [Number], default: undefined, select: false },
     categorization: {
       category: { type: String, default: null },
