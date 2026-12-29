@@ -9,6 +9,7 @@ import { LoginPage } from '../features/auth/pages/LoginPage';
 import { ProfilePage } from '../features/auth/pages/ProfilePage';
 import { RegisterPage } from '../features/auth/pages/RegisterPage';
 import { PlacementIntelligencePage } from '../features/dashboard/pages/PlacementIntelligencePage';
+import { InterviewExperiencesPage } from '../features/experiences/pages/InterviewExperiencesPage';
 import { EligibilityCheckerPage } from '../features/eligibility/pages/EligibilityCheckerPage';
 import { OffCampusPage } from '../features/offcampus/pages/OffCampusPage';
 import { PreparationWorkspacePage } from '../features/preparation/pages/PreparationWorkspacePage';
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
       { path: 'preparation', element: <PreparationWorkspacePage /> },
       { path: 'intelligence', element: <PlacementIntelligencePage /> },
       { path: 'off-campus', element: <OffCampusPage /> },
+      { path: 'experiences', element: <InterviewExperiencesPage /> },
       {
         path: 'profile',
         element: (

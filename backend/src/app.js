@@ -12,6 +12,7 @@ import adminRoutes from './modules/admin/admin.routes.js';
 import eligibilityRoutes from './modules/eligibility/eligibility.routes.js';
 import preparationRoutes from './modules/preparation/preparation.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+import experienceRoutes from './modules/experiences/experience.routes.js';
 import offcampusRoutes from './modules/offcampus/offcampus.routes.js';
 import { sendSuccess } from './utils/apiResponse.js';
 import { checkMlServiceHealth } from './services/ml-client.service.js';
@@ -73,6 +74,7 @@ export function createApp() {
   app.use('/api/eligibility', eligibilityRoutes);
   app.use('/api/preparation', preparationRoutes);
   app.use('/api/dashboard', dashboardRoutes);
+  app.use('/api/experiences', experienceRoutes);
   app.use('/api/offcampus', offcampusRoutes);
 
   app.use(notFound);

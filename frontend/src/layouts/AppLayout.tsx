@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   Sparkles,
   User,
   X,
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { to: '/preparation', label: 'Preparation', icon: BookOpen },
   { to: '/intelligence', label: 'Placement Intelligence', icon: Compass },
   { to: '/off-campus', label: 'Off-Campus Opportunities', icon: Briefcase },
+  { to: '/experiences', label: 'Interview Experiences', icon: MessageSquare },
   { to: '/profile', label: 'My Profile', icon: User },
 ];
 
