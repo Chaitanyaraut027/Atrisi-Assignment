@@ -1,4 +1,4 @@
-import { Building2, MapPin, RotateCcw } from 'lucide-react';
+import { Building2, ExternalLink, MapPin, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '../../../components/ui/Badge';
 import { Button } from '../../../components/ui/Button';
@@ -10,15 +10,22 @@ import { ResumeAnalysisPanel } from '../components/ResumeAnalysisPanel';
 import {
   useAnalyzeJobDescription,
   useOffCampusOpportunities,
+  usePublicJobs,
 } from '../hooks/useOffCampus';
 import type { OffCampusOpportunity } from '../types/offcampus.types';
 
 export function OffCampusPage() {
   const [selectedOpportunity, setSelectedOpportunity] =
     useState<OffCampusOpportunity | null>(null);
+  const [jobFilters, setJobFilters] = useState({
+    search: '',
+    company: '',
+    location: '',
+  });
 
   const analyzeMutation = useAnalyzeJobDescription();
   const historyQuery = useOffCampusOpportunities();
+  const publicJobsQuery = usePublicJobs(jobFilters);
 
   const handleAnalyze = (
     input: { mode: 'text'; text: string } | { mode: 'file'; file: File }
@@ -63,6 +70,97 @@ export function OffCampusPage() {
             isPending={analyzeMutation.isPending}
             apiError={analyzeMutation.error?.message || null}
           />
+
+          {/* Live Public Off-Campus Jobs */}
+          <section className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              Live Public Off-Campus Jobs
+            </h3>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <input
+                type="text"
+                placeholder="Filter by role or skill..."
+                value={jobFilters.search}
+                onChange={(e) =>
+                  setJobFilters((f) => ({ ...f, search: e.target.value }))
+                }
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Filter by company..."
+                value={jobFilters.company}
+                onChange={(e) =>
+                  setJobFilters((f) => ({ ...f, company: e.target.value }))
+                }
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Filter by location..."
+                value={jobFilters.location}
+                onChange={(e) =>
+                  setJobFilters((f) => ({ ...f, location: e.target.value }))
+                }
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            {publicJobsQuery.isLoading ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[1, 2].map((n) => (
+                  <div
+                    key={n}
+                    className="h-28 animate-pulse rounded-xl border border-slate-200 bg-slate-100"
+                  />
+                ))}
+              </div>
+            ) : publicJobsQuery.data && publicJobsQuery.data.length > 0 ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {publicJobsQuery.data.map((job) => (
+                  <Card key={job.slug} className="flex flex-col justify-between p-4">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h4 className="font-semibold text-slate-900">
+                            {job.jobTitle}
+                          </h4>
+                          <p className="text-xs text-slate-600">
+                            {job.companyName} • {job.location}
+                          </p>
+                        </div>
+                        {job.remote && <Badge variant="success">Remote</Badge>}
+                      </div>
+                      {job.tags.length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {job.tags.map((tag) => (
+                            <Badge key={tag} variant="neutral">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="mt-4 border-t border-slate-100 pt-3">
+                      <a
+                        href={job.applyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                      >
+                        <span>Apply on Company Site</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <Card className="p-6 text-center text-sm text-slate-500">
+                No public jobs match your current filters.
+              </Card>
+            )}
+          </section>
 
           {historyQuery.data && historyQuery.data.length > 0 && (
             <section className="space-y-3">

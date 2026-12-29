@@ -4,6 +4,7 @@ import type {
   CompatibilityResult,
   JobSkillAnalysis,
   OffCampusOpportunity,
+  PublicJobItem,
   ResumeAnalysisResult,
 } from '../types/offcampus.types';
 
@@ -70,4 +71,21 @@ export async function getApplicationGuidanceApi(opportunityId: string) {
     `/api/offcampus/${opportunityId}/application-guidance`,
     { method: 'POST' }
   );
+}
+
+export async function fetchPublicJobsApi(filters: {
+  search?: string;
+  company?: string;
+  location?: string;
+}): Promise<PublicJobItem[]> {
+  const params = new URLSearchParams({ limit: '12' });
+  if (filters.search?.trim()) params.set('search', filters.search.trim());
+  if (filters.company?.trim()) params.set('company', filters.company.trim());
+  if (filters.location?.trim()) params.set('location', filters.location.trim());
+
+  const res = await apiRequest<{
+    success: boolean;
+    data: { items: PublicJobItem[] };
+  }>(`/api/offcampus/public-jobs?${params.toString()}`);
+  return res.data.items;
 }

@@ -6,6 +6,7 @@ import {
   analyzeUpload,
   getApplicationGuidance,
   getOpportunityById,
+  getPublicJobs,
   getRecommendations,
   listOpportunities,
   matchOpportunity,
@@ -13,6 +14,7 @@ import {
 
 const router = Router();
 
+router.get('/public-jobs', getPublicJobs);
 router.post('/analyze-text', analyzeText);
 router.post('/analyze-upload', uploadAnnouncementFile, analyzeUpload);
 router.post('/:opportunityId/match', matchOpportunity);

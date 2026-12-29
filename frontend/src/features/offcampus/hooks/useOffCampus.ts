@@ -3,10 +3,22 @@ import {
   analyzeJobTextApi,
   analyzeJobUploadApi,
   analyzeResumeApi,
+  fetchPublicJobsApi,
   getApplicationGuidanceApi,
   listOffCampusOpportunitiesApi,
   matchOffCampusApi,
 } from '../services/offcampus.service';
+
+export function usePublicJobs(filters: {
+  search?: string;
+  company?: string;
+  location?: string;
+}) {
+  return useQuery({
+    queryKey: ['offcampus-public-jobs', filters],
+    queryFn: () => fetchPublicJobsApi(filters),
+  });
+}
 
 export function useOffCampusOpportunities() {
   return useQuery({

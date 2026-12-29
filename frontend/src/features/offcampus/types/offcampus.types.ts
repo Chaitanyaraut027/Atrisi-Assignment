@@ -66,3 +66,13 @@ export interface ApplicationGuidanceResult {
   nextActions: string[];
   guidanceMethod: string;
 }
+
+export interface PublicJobItem {
+  slug: string;
+  companyName: string;
+  jobTitle: string;
+  location: string;
+  remote: boolean;
+  tags: string[];
+  applyUrl: string;
+}

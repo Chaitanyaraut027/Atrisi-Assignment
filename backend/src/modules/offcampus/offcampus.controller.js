@@ -25,6 +25,7 @@ import {
   resumeAnalysisRequestSchema,
 } from './offcampus.validation.js';
 import { analyzeResumeAgainstJob } from './resume-analysis.service.js';
+import { fetchPublicOffCampusJobs } from './public-jobs.service.js';
 
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -208,6 +209,23 @@ export const getOpportunityById = asyncHandler(async (req, res) => {
     statusCode: 200,
     message: 'Opportunity retrieved successfully',
     data: opportunity,
+  });
+});
+
+export const getPublicJobs = asyncHandler(async (req, res) => {
+  const { search = '', company = '', location = '', limit = 20 } = req.query;
+  const jobs = await fetchPublicOffCampusJobs({
+    search: String(search),
+    company: String(company),
+    location: String(location),
+    limit: Math.min(50, Math.max(1, Number(limit) || 20)),
+  });
+
+  return sendSuccess({
+    res,
+    statusCode: 200,
+    message: 'Public off-campus jobs retrieved',
+    data: { items: jobs },
   });
 });
 
