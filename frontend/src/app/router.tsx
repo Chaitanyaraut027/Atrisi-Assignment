@@ -4,6 +4,7 @@ import { AdminHealthPage } from '../features/admin/pages/AdminHealthPage';
 import { AdminOverviewPage } from '../features/admin/pages/AdminOverviewPage';
 import { AdminStudentsPage } from '../features/admin/pages/AdminStudentsPage';
 import { AnnouncementAnalyzerPage } from '../features/announcements/pages/AnnouncementAnalyzerPage';
+import { CampusCompaniesPage } from '../features/campus/pages/CampusCompaniesPage';
 import { ProtectedRoute } from '../features/auth/components/ProtectedRoute';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { ProfilePage } from '../features/auth/pages/ProfilePage';
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
       { path: 'preparation', element: <PreparationWorkspacePage /> },
       { path: 'intelligence', element: <PlacementIntelligencePage /> },
       { path: 'off-campus', element: <OffCampusPage /> },
+      { path: 'campus-companies', element: <CampusCompaniesPage /> },
       { path: 'experiences', element: <InterviewExperiencesPage /> },
       {
         path: 'profile',

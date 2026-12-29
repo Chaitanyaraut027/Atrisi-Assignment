@@ -20,6 +20,7 @@ import { queryClient } from '../lib/query-client';
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/announcements', label: 'Announcements', icon: FileSearch },
+  { to: '/campus-companies', label: 'Campus Companies', icon: BookOpen },
   { to: '/eligibility', label: 'Eligibility Checker', icon: CheckCircle2 },
   { to: '/preparation', label: 'Preparation', icon: BookOpen },
   { to: '/intelligence', label: 'Placement Intelligence', icon: Compass },

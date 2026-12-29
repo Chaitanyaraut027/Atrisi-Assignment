@@ -9,6 +9,7 @@ import { notFound } from './middleware/notFound.js';
 import announcementRoutes from './routes/announcement.routes.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import adminRoutes from './modules/admin/admin.routes.js';
+import campusRoutes from './modules/campus/campus.routes.js';
 import eligibilityRoutes from './modules/eligibility/eligibility.routes.js';
 import preparationRoutes from './modules/preparation/preparation.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
@@ -70,6 +71,7 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/campus', campusRoutes);
   app.use('/api/announcements', announcementRoutes);
   app.use('/api/eligibility', eligibilityRoutes);
   app.use('/api/preparation', preparationRoutes);

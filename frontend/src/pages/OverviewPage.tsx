@@ -74,12 +74,17 @@ export function OverviewPage() {
               required skills, and missing details automatically.
             </p>
           </div>
-          <Link to="/announcements" className="shrink-0">
-            <Button>
-              <span>Analyze Announcement</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link to="/campus-companies">
+              <Button variant="secondary">Explore 32 Campus Companies</Button>
+            </Link>
+            <Link to="/announcements">
+              <Button>
+                <span>Analyze Announcement</span>
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </Card>
 
