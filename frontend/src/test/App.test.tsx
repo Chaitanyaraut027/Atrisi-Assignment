@@ -44,7 +44,7 @@ describe('PlacementAI Frontend — Foundation & Feature 1', () => {
   it('2. Renders Overview page with CTA to analyze announcement', () => {
     renderWithProviders('/');
     expect(
-      screen.getByText(/Turn placement notices into clear action plans/i)
+      screen.getByText(/Your complete placement journey, organized in one place/i)
     ).toBeInTheDocument();
     expect(screen.getByText('Analyze Announcement')).toBeInTheDocument();
   });

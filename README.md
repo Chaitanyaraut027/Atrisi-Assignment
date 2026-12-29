@@ -45,6 +45,12 @@ Node.js + Express.js API Gateway (Render Docker Web Service :5000)
    - Analyzes external job descriptions (text/PDF/image), computes compatibility scores, compares pasted resume text without fabricating experience, and generates application checklists.
 6. **Authentication, RBAC & Admin Workspace (`/api/auth/*`, `/api/admin/*`)**
    - JWT access tokens (in-memory) + rotating HttpOnly refresh cookies, student registration, secure CLI admin provisioning, and role-protected Student & Admin workspaces.
+7. **Campus Companies Directory (`GET /api/campus/companies`)**
+   - Directory of 32 campus recruiting companies with `VISITED` / `UPCOMING` status, probable arrival dates, primary technology stacks, interview rounds, and packages.
+8. **Peer Interview Experiences (`GET /api/experiences`, `POST /api/experiences`)**
+   - Students can share interview experiences and search by company name to view rounds, tips, and author details.
+9. **Live Public Off-Campus Jobs (`GET /api/offcampus/public-jobs`)**
+   - Filterable public off-campus job feed with direct **Apply on Company Site** links.
 
 ---
 
